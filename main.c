@@ -35,6 +35,7 @@ int main(void) {
     keypad(stdscr, TRUE);
 
     init_game(&game);
+    timeout(game.speed);
 
     while (game.running && !stop_signal) {
         int key = getch();
