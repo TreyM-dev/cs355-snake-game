@@ -1,8 +1,10 @@
 /*
  * Author: Trey Moses (Partner 1)
- * Functionality: Sets up the starting snake position and checks for quit input.
+ * Functionality: Initializes the game state, handles keyboard input for snake
+ *                direction and quitting, and moves the snake segments each tick.
  */
 
+#include <curses.h>
 #include "snake.h"
 
 /*
@@ -34,10 +36,42 @@ void init_game(struct Game *game) {
 
 /*
  * Author: Trey Moses (Partner 1)
- * Functionality: Stops the game loop if the player presses 'q' or 'Q'.
+ * Functionality: Reads arrow keys or WASD to change the snake's direction,
+ *                and stops the game if the player presses 'q' or 'Q'.
  */
-void check_quit(struct Game *game, int key) {
+void handle_input(struct Game *game, int key) {
     if (key == 'q' || key == 'Q') {
         game->running = 0;
+    } else if (key == KEY_UP || key == 'w' || key == 'W') {
+        game->direction = UP;
+    } else if (key == KEY_DOWN || key == 's' || key == 'S') {
+        game->direction = DOWN;
+    } else if (key == KEY_LEFT || key == 'a' || key == 'A') {
+        game->direction = LEFT;
+    } else if (key == KEY_RIGHT || key == 'd' || key == 'D') {
+        game->direction = RIGHT;
+    }
+}
+
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Shifts each body segment to the position of the segment in
+ *                front of it, then moves the head one space in the current direction.
+ */
+void move_snake(struct Game *game) {
+    /* Shift body segments from tail toward the head */
+    for (int i = game->length - 1; i > 0; i--) {
+        game->snake[i] = game->snake[i - 1];
+    }
+
+    /* Move the head one space based on the current direction */
+    if (game->direction == UP) {
+        game->snake[0].row--;
+    } else if (game->direction == DOWN) {
+        game->snake[0].row++;
+    } else if (game->direction == LEFT) {
+        game->snake[0].col--;
+    } else if (game->direction == RIGHT) {
+        game->snake[0].col++;
     }
 }

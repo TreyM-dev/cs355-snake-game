@@ -37,14 +37,15 @@ int main(void) {
     init_game(&game);
     timeout(game.speed);
 
-    while (game.running && !stop_signal) {
+   while (game.running && !stop_signal) {
         int key = getch();
-        check_quit(&game, key);
+        handle_input(&game, key);
+        move_snake(&game);
 
         clear();
-        mvaddstr(0, 0, "Snake Game - Day 1 Test (Press 'q' to quit)");
+        mvaddstr(0, 0, "Snake Game - Day 2 Test (Arrows/WASD to move, 'q' to quit)");
 
-        /* Draw the 3-character snake */
+        /* Draw the snake */
         for (int i = 0; i < game.length; i++) {
             if (i == 0) {
                 mvaddch(game.snake[i].row, game.snake[i].col, 'O');
@@ -58,7 +59,7 @@ int main(void) {
 
         refresh();
     }
-
+      
     endwin();
     printf("Game exited.\n");
     return 0;

@@ -42,8 +42,9 @@ struct Game {
     int score;
 };
 
-/* Trey - Partner 1 functions (snake_logic.c) */
+
 void init_game(struct Game *game);
-void check_quit(struct Game *game, int key);
+void handle_input(struct Game *game, int key);
+void move_snake(struct Game *game);
 
 #endif
