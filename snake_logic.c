@@ -39,16 +39,21 @@ void init_game(struct Game *game) {
  * Functionality: Reads arrow keys or WASD to change the snake's direction,
  *                and stops the game if the player presses 'q' or 'Q'.
  */
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Reads arrow keys or WASD to change the snake's direction
+ *                while preventing instant 180-degree reversals, and handles 'q' to quit.
+ */
 void handle_input(struct Game *game, int key) {
     if (key == 'q' || key == 'Q') {
         game->running = 0;
-    } else if (key == KEY_UP || key == 'w' || key == 'W') {
+    } else if ((key == KEY_UP || key == 'w' || key == 'W') && game->direction != DOWN) {
         game->direction = UP;
-    } else if (key == KEY_DOWN || key == 's' || key == 'S') {
+    } else if ((key == KEY_DOWN || key == 's' || key == 'S') && game->direction != UP) {
         game->direction = DOWN;
-    } else if (key == KEY_LEFT || key == 'a' || key == 'A') {
+    } else if ((key == KEY_LEFT || key == 'a' || key == 'A') && game->direction != RIGHT) {
         game->direction = LEFT;
-    } else if (key == KEY_RIGHT || key == 'd' || key == 'D') {
+    } else if ((key == KEY_RIGHT || key == 'd' || key == 'D') && game->direction != LEFT) {
         game->direction = RIGHT;
     }
 }
