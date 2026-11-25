@@ -1,17 +1,9 @@
-/*
- * Author: Trey Moses (Partner 1)
- * Functionality: Initializes the game state, handles keyboard input for snake
- *                direction and quitting, and moves the snake segments each tick.
- */
 
+#include <stdlib.h>
 #include <curses.h>
 #include "snake.h"
 
-/*
- * Author: Trey Moses (Partner 1)
- * Functionality: Places the 3-character snake in the center facing right
- *                and sets starting food, speed, and running state.
- */
+
 void init_game(struct Game *game) {
     int mid_row = PIT_HEIGHT / 2;
     int mid_col = PIT_WIDTH / 2;
@@ -34,16 +26,7 @@ void init_game(struct Game *game) {
     game->score = 0;
 }
 
-/*
- * Author: Trey Moses (Partner 1)
- * Functionality: Reads arrow keys or WASD to change the snake's direction,
- *                and stops the game if the player presses 'q' or 'Q'.
- */
-/*
- * Author: Trey Moses (Partner 1)
- * Functionality: Reads arrow keys or WASD to change the snake's direction
- *                while preventing instant 180-degree reversals, and handles 'q' to quit.
- */
+
 void handle_input(struct Game *game, int key) {
     if (key == 'q' || key == 'Q') {
         game->running = 0;
@@ -78,5 +61,42 @@ void move_snake(struct Game *game) {
         game->snake[0].col--;
     } else if (game->direction == RIGHT) {
         game->snake[0].col++;
+    }
+}
+
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Checks if the snake's head reached the food; if so, grows the
+ *                snake by 1, increases the score, and places new food in the pit.
+ */
+void check_food(struct Game *game) {
+    if (game->snake[0].row == game->food.row &&
+        game->snake[0].col == game->food.col) {
+
+        /* Grow the snake by 1 segment */
+        if (game->length < MAX_LENGTH) {
+            game->snake[game->length] = game->snake[game->length - 1];
+            game->length++;
+        }
+
+        game->score++;
+
+        /* Spawn new food randomly inside the 20x20 playable pit (rows/cols 1 to 20) */
+        game->food.row = (rand() % (PIT_HEIGHT - 2)) + 1;
+        game->food.col = (rand() % (PIT_WIDTH - 2)) + 1;
+    }
+}
+
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Ends the game if the snake's head hits the pit walls.
+ */
+void check_wall_collision(struct Game *game) {
+    int head_row = game->snake[0].row;
+    int head_col = game->snake[0].col;
+
+    if (head_row < 0 || head_row > PIT_HEIGHT ||
+        head_col < 0 || head_col > PIT_WIDTH) {
+        game->running = 0;
     }
 }

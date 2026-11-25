@@ -43,8 +43,11 @@ struct Game {
 };
 
 
+/* Partner 1 functions (snake_logic.c) */
 void init_game(struct Game *game);
 void handle_input(struct Game *game, int key);
 void move_snake(struct Game *game);
+void check_food(struct Game *game);
+void check_wall_collision(struct Game *game);
 
 #endif
