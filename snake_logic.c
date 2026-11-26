@@ -1,9 +1,18 @@
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Initializes the game state, handles keyboard input, moves the
+ *                snake, handles food growth, and checks wall collisions.
+ */
 
 #include <stdlib.h>
 #include <curses.h>
 #include "snake.h"
 
-
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Places the 3-character snake in the center facing right
+ *                and sets starting food, speed, and running state.
+ */
 void init_game(struct Game *game) {
     int mid_row = PIT_HEIGHT / 2;
     int mid_col = PIT_WIDTH / 2;
@@ -26,7 +35,11 @@ void init_game(struct Game *game) {
     game->score = 0;
 }
 
-
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Reads arrow keys or WASD to change the snake's direction
+ *                while preventing instant 180-degree reversals, and handles 'q' to quit.
+ */
 void handle_input(struct Game *game, int key) {
     if (key == 'q' || key == 'Q') {
         game->running = 0;
@@ -89,14 +102,15 @@ void check_food(struct Game *game) {
 
 /*
  * Author: Trey Moses (Partner 1)
- * Functionality: Ends the game if the snake's head hits the pit walls.
+ * Functionality: Ends the game if the snake's head hits the pit border walls
+ *                (row/col 0 or PIT_HEIGHT - 1 / PIT_WIDTH - 1).
  */
 void check_wall_collision(struct Game *game) {
     int head_row = game->snake[0].row;
     int head_col = game->snake[0].col;
 
-    if (head_row < 0 || head_row > PIT_HEIGHT ||
-        head_col < 0 || head_col > PIT_WIDTH) {
+    if (head_row <= 0 || head_row >= PIT_HEIGHT - 1 ||
+        head_col <= 0 || head_col >= PIT_WIDTH - 1) {
         game->running = 0;
     }
 }
