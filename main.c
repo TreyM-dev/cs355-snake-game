@@ -41,23 +41,8 @@ int main(void) {
         int key = getch();
         handle_input(&game, key);
         move_snake(&game);
-
-        clear();
-        mvaddstr(0, 0, "Snake Game - Day 2 Test (Arrows/WASD to move, 'q' to quit)");
-
-        /* Draw the snake */
-        for (int i = 0; i < game.length; i++) {
-            if (i == 0) {
-                mvaddch(game.snake[i].row, game.snake[i].col, 'O');
-            } else {
-                mvaddch(game.snake[i].row, game.snake[i].col, 'o');
-            }
-        }
-
-        /* Draw the food */
-        mvaddch(game.food.row, game.food.col, '$');
-
-        refresh();
+        // Redraw screen
+        draw_game(&game);
     }
       
     endwin();

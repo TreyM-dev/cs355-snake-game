@@ -47,4 +47,10 @@ void init_game(struct Game *game);
 void handle_input(struct Game *game, int key);
 void move_snake(struct Game *game);
 
+/*
+ * Author: Manolo Bermeo
+ * Functionality: Prototypes for the curses user interface in ui.c
+ */
+void draw_game(struct Game *game);
+
 #endif
