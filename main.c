@@ -3,7 +3,6 @@
  * Functionality: Main program that sets up curses, handles Ctrl-C, and runs the game loop.
  */
 
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -13,12 +12,19 @@
 
 int stop_signal = 0;
 
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Catches Ctrl-C (SIGINT) so the game exits cleanly.
+ */
 void handle_sigint(int signum) {
     (void)signum;
     stop_signal = 1;
 }
 
-
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Initializes curses, starts the game state, and runs the main loop.
+ */
 int main(void) {
     struct Game game;
     char status_line[80];
@@ -41,6 +47,8 @@ int main(void) {
         move_snake(&game);
         check_food(&game);
         check_wall_collision(&game);
+        check_self_collision(&game);
+        check_win_condition(&game);
 
         clear();
 
@@ -64,6 +72,12 @@ int main(void) {
     }
 
     endwin();
-    printf("Game over! Final Score: %d | Final Length: %d\n", game.score, game.length);
+
+    if (game.won) {
+        printf("You Won! Final Score: %d | Final Length: %d\n", game.score, game.length);
+    } else {
+        printf("Game Over! Final Score: %d | Final Length: %d\n", game.score, game.length);
+    }
+
     return 0;
 }
