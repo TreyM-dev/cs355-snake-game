@@ -1,6 +1,7 @@
 /*
  * Author: Trey Moses (Partner 1)
- * Functionality: Main program that sets up curses, handles Ctrl-C, and runs the game loop.
+ * Functionality: Main program that sets up curses, handles Ctrl-C, draws the
+ *                pit border and game objects, and runs the main game loop.
  */
 
 #include <stdio.h>
@@ -19,6 +20,22 @@ int stop_signal = 0;
 void handle_sigint(int signum) {
     (void)signum;
     stop_signal = 1;
+}
+
+/*
+ * Author: Trey Moses (Partner 1)
+ * Functionality: Draws the visible border around the 20x20 snake pit using mvaddch().
+ */
+void draw_border(void) {
+    for (int col = 0; col < PIT_WIDTH; col++) {
+        mvaddch(0, col, '#');
+        mvaddch(PIT_HEIGHT - 1, col, '#');
+    }
+
+    for (int row = 0; row < PIT_HEIGHT; row++) {
+        mvaddch(row, 0, '#');
+        mvaddch(row, PIT_WIDTH - 1, '#');
+    }
 }
 
 /*
@@ -52,9 +69,8 @@ int main(void) {
 
         clear();
 
-        sprintf(status_line, "Score: %d | Length: %d/%d | Press 'q' to quit",
-                game.score, game.length, WIN_LENGTH);
-        mvaddstr(0, 0, status_line);
+        /* Draw the visible pit border */
+        draw_border();
 
         /* Draw the snake */
         for (int i = 0; i < game.length; i++) {
@@ -67,6 +83,11 @@ int main(void) {
 
         /* Draw the food */
         mvaddch(game.food.row, game.food.col, '$');
+
+        /* Show score and controls below the pit */
+        sprintf(status_line, "Score: %d | Length: %d/%d | Arrows/WASD to move | 'q' to quit",
+                game.score, game.length, WIN_LENGTH);
+        mvaddstr(PIT_HEIGHT + 1, 0, status_line);
 
         refresh();
     }
