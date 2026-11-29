@@ -6,11 +6,11 @@
 #ifndef SNAKE_H
 #define SNAKE_H
 
-/* 20x20 playable pit + 1-character border on each side = 22x22 */
-#define PIT_WIDTH  22
+/* 40x20 playable pit + 1-character border on each side = 42x22 */
+#define PIT_WIDTH  42
 #define PIT_HEIGHT 22
 
-/* Win length = half the perimeter of the border */
+/* Win length = half the perimeter of the border (64) */
 #define WIN_LENGTH (PIT_WIDTH + PIT_HEIGHT)
 
 #define START_LENGTH 3
