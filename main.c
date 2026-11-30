@@ -1,7 +1,7 @@
 /*
- * Author: Trey Moses (Partner 1)
+ * Author: Trey 
  * Functionality: Main program that sets up curses, handles Ctrl-C, draws the
- *                pit border and game objects, and runs the main game loop.
+ *                pit border, obstacles, and game objects, and runs the main game loop.
  */
 
 #include <stdio.h>
@@ -14,7 +14,7 @@
 int stop_signal = 0;
 
 /*
- * Author: Trey Moses (Partner 1)
+ * Author: Trey 
  * Functionality: Catches Ctrl-C (SIGINT) so the game exits cleanly.
  */
 void handle_sigint(int signum) {
@@ -23,8 +23,8 @@ void handle_sigint(int signum) {
 }
 
 /*
- * Author: Trey Moses (Partner 1)
- * Functionality: Draws the visible border around the 20x20 snake pit using mvaddch().
+ * Author: Trey 
+ * Functionality: Draws the visible border around the snake pit using mvaddch().
  */
 void draw_border(void) {
     for (int col = 0; col < PIT_WIDTH; col++) {
@@ -39,7 +39,7 @@ void draw_border(void) {
 }
 
 /*
- * Author: Trey Moses (Partner 1)
+ * Author: Trey 
  * Functionality: Initializes curses, starts the game state, and runs the main loop.
  */
 int main(void) {
@@ -64,6 +64,7 @@ int main(void) {
         move_snake(&game);
         check_food(&game);
         check_wall_collision(&game);
+        check_obstacle_collision(&game);
         check_self_collision(&game);
         check_win_condition(&game);
 
@@ -71,6 +72,11 @@ int main(void) {
 
         /* Draw the visible pit border */
         draw_border();
+
+        /* Draw interior obstacles */
+        for (int i = 0; i < NUM_OBSTACLES; i++) {
+            mvaddch(game.obstacles[i].row, game.obstacles[i].col, 'X');
+        }
 
         /* Draw the snake */
         for (int i = 0; i < game.length; i++) {

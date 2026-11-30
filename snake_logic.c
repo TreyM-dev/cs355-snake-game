@@ -1,7 +1,7 @@
 /*
- * Author: Trey Moses (Partner 1)
- * Functionality: Initializes the game state, handles keyboard input, moves the
- *                snake, spawns food safely, and checks collisions and win conditions.
+ * Author: Trey 
+ * Functionality: Initializes the game state and obstacles, handles keyboard input,
+ *                moves the snake, spawns food safely, and checks collisions and win conditions.
  */
 
 #include <stdlib.h>
@@ -9,9 +9,9 @@
 #include "snake.h"
 
 /*
- * Author: Trey Moses (Partner 1)
- * Functionality: Places the 3-character snake in the center facing right
- *                and sets starting food, speed, and running state.
+ * Author: Trey 
+ * Functionality: Places the 3-character snake in the center facing right, sets up
+ *                static pit obstacles, and initializes food, speed, and game state.
  */
 void init_game(struct Game *game) {
     int mid_row = PIT_HEIGHT / 2;
@@ -27,6 +27,15 @@ void init_game(struct Game *game) {
         game->snake[i].col = mid_col - i;
     }
 
+    /* Place two 3-block horizontal obstacles away from the starting center */
+    game->obstacles[0].row = 6;  game->obstacles[0].col = 11;
+    game->obstacles[1].row = 6;  game->obstacles[1].col = 12;
+    game->obstacles[2].row = 6;  game->obstacles[2].col = 13;
+
+    game->obstacles[3].row = 16; game->obstacles[3].col = 28;
+    game->obstacles[4].row = 16; game->obstacles[4].col = 29;
+    game->obstacles[5].row = 16; game->obstacles[5].col = 30;
+
     game->running = 1;
     game->won = 0;
     game->speed = START_SPEED;
@@ -36,7 +45,7 @@ void init_game(struct Game *game) {
 }
 
 /*
- * Author: Trey Moses (Partner 1)
+ * Author: Trey 
  * Functionality: Reads arrow keys or WASD to change the snake's direction
  *                (max one turn per tick, no 180-degree reversals) and handles 'q' to quit.
  */
@@ -66,7 +75,7 @@ void handle_input(struct Game *game, int key) {
 }
 
 /*
- * Author: Trey Moses (Partner 1)
+ * Author: Trey 
  * Functionality: Shifts each body segment to the position of the segment in
  *                front of it, moves the head one space, and unlocks turning for the next tick.
  */
@@ -91,7 +100,7 @@ void move_snake(struct Game *game) {
 }
 
 /*
- * Author: Trey Moses (Partner 1)
+ * Author: Trey 
  * Functionality: Returns 1 if the given (row, col) overlaps any segment of the snake.
  */
 int is_on_snake(struct Game *game, int row, int col) {
@@ -104,8 +113,22 @@ int is_on_snake(struct Game *game, int row, int col) {
 }
 
 /*
- * Author: Trey Moses (Partner 1)
- * Functionality: Places food at a random open spot inside the 20x20 playable pit.
+ * Author: Trey 
+ * Functionality: Returns 1 if the given (row, col) overlaps any obstacle in the pit.
+ */
+int is_on_obstacle(struct Game *game, int row, int col) {
+    for (int i = 0; i < NUM_OBSTACLES; i++) {
+        if (game->obstacles[i].row == row && game->obstacles[i].col == col) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/*
+ * Author: Trey 
+ * Functionality: Places food at a random open spot inside the playable pit,
+ *                avoiding both the snake's body and any obstacles.
  */
 void spawn_food(struct Game *game) {
     int new_row;
@@ -114,14 +137,14 @@ void spawn_food(struct Game *game) {
     do {
         new_row = (rand() % (PIT_HEIGHT - 2)) + 1;
         new_col = (rand() % (PIT_WIDTH - 2)) + 1;
-    } while (is_on_snake(game, new_row, new_col));
+    } while (is_on_snake(game, new_row, new_col) || is_on_obstacle(game, new_row, new_col));
 
     game->food.row = new_row;
     game->food.col = new_col;
 }
 
 /*
- * Author: Trey Moses (Partner 1)
+ * Author: Trey 
  * Functionality: Checks if the snake's head reached the food; if so, grows the
  *                snake by 1, increases the score, and spawns new food.
  */
@@ -141,9 +164,8 @@ void check_food(struct Game *game) {
 }
 
 /*
- * Author: Trey Moses (Partner 1)
- * Functionality: Ends the game if the snake's head hits the pit border walls
- *                (row/col 0 or PIT_HEIGHT - 1 / PIT_WIDTH - 1).
+ * Author: Trey 
+ * Functionality: Ends the game if the snake's head hits the pit border walls.
  */
 void check_wall_collision(struct Game *game) {
     int head_row = game->snake[0].row;
@@ -156,7 +178,17 @@ void check_wall_collision(struct Game *game) {
 }
 
 /*
- * Author: Trey Moses (Partner 1)
+ * Author: Trey 
+ * Functionality: Ends the game if the snake's head hits any interior obstacle.
+ */
+void check_obstacle_collision(struct Game *game) {
+    if (is_on_obstacle(game, game->snake[0].row, game->snake[0].col)) {
+        game->running = 0;
+    }
+}
+
+/*
+ * Author: Trey 
  * Functionality: Ends the game if the snake's head runs into its own body.
  */
 void check_self_collision(struct Game *game) {
@@ -173,7 +205,7 @@ void check_self_collision(struct Game *game) {
 }
 
 /*
- * Author: Trey Moses (Partner 1)
+ * Author: Trey 
  * Functionality: Marks the game as won and stops the loop once the snake
  *                reaches half the perimeter of the border (WIN_LENGTH).
  */
