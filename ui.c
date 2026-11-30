@@ -11,7 +11,7 @@
 #define BOARD_LEFT  2
 
 // Each pit cell is 2 screen columns wide so the pit looks square 
-#define CELL_WIDTH  2
+#define CELL_WIDTH  1
 
 /*
  * Author: Manolo Bermeo
@@ -81,12 +81,23 @@ void draw_food(struct Game *game) {
 
 /*
  * Author: Manolo Bermeo
+ * Functionality: Draws each obstacle block inside the pit as 'X'
+ */
+void draw_obstacles(struct Game *game) {
+    for (int i = 0; i < NUM_OBSTACLES; i++) {
+        mvaddch(screen_row(game->obstacles[i].row), screen_col(game->obstacles[i].col), 'X');
+    }
+}
+
+/*
+ * Author: Manolo Bermeo
  * Functionality: Redraws the whole game screen for one tick and pushes to the terminal
  */
 void draw_game(struct Game *game) {
     clear();
     mvaddstr(0, BOARD_LEFT, "SNAKE  -  Arrows/WASD to move, q to quit");
     draw_border();
+    draw_obstacles(game);
     draw_food(game);
     draw_snake(game);
     refresh();
