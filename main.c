@@ -56,6 +56,11 @@ int main(void) {
         draw_game(&game);
     }
 
+    // Win or lose screen (ui.c), skipped if Ctrl-C was pressed
+    if (!stop_signal) {
+        show_game_over(&game);
+    }
+    
     endwin();
 
     if (game.won) {
