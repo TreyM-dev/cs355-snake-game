@@ -39,6 +39,7 @@ int main(void) {
     keypad(stdscr, TRUE);
 
     init_game(&game);
+    place_food(&game);
     timeout(game.speed);
 
    while (game.running && !stop_signal) {
