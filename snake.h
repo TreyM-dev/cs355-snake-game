@@ -65,4 +65,5 @@ void check_win_condition(struct Game *game);
 void draw_game(struct Game *game);
 void show_start_screen(void);
 void show_game_over(struct Game *game);
+void end_game(struct Game *game);
 #endif
