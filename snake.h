@@ -52,5 +52,6 @@ void move_snake(struct Game *game);
  * Functionality: Prototypes for the curses user interface in ui.c
  */
 void draw_game(struct Game *game);
+void place_food(struct Game *game);
 
 #endif
