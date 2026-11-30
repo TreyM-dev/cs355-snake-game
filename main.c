@@ -37,7 +37,8 @@ int main(void) {
     noecho();
     curs_set(0);
     keypad(stdscr, TRUE);
-
+    // Title and controls screen (ui.c)
+    show_start_screen();
     init_game(&game);
     timeout(game.speed);
 
