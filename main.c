@@ -4,6 +4,8 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include <signal.h>
 #include <curses.h>
 #include "snake.h"
@@ -28,6 +30,8 @@ int main(void) {
 
     signal(SIGINT, handle_sigint);
 
+    // Seed rand() so the food lands somewhere different every game
+    srand(time(NULL));
     initscr();
     cbreak();
     noecho();
