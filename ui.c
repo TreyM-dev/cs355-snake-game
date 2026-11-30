@@ -90,11 +90,21 @@ void draw_obstacles(struct Game *game) {
 
 /*
  * Author: Manolo Bermeo
+ * Functionality: Shows the score and how long the snake is compared to the
+ * length needed to win
+ */
+void draw_score(struct Game *game) {
+    mvprintw(1, BOARD_LEFT, "Score: %d    Length: %d / %d", game->score, game->length, WIN_LENGTH);
+}
+
+/*
+ * Author: Manolo Bermeo
  * Functionality: Redraws the whole game screen for one tick and pushes to the terminal
  */
 void draw_game(struct Game *game) {
     clear();
     mvaddstr(0, BOARD_LEFT, "SNAKE  -  Arrows/WASD to move, q to quit");
+    draw_score(game);
     draw_border();
     draw_obstacles(game);
     draw_food(game);
