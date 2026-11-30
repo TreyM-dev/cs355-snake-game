@@ -2,7 +2,6 @@
  * Author: Manolo Bermeo
  * Functionality: Draws the game with curses (pit border, snake, and food)
  */
-#include <stdlib.h>
 #include <curses.h>
 #include "snake.h"
 
@@ -101,27 +100,4 @@ void draw_game(struct Game *game) {
     draw_food(game);
     draw_snake(game);
     refresh();
-}
-
-/*
- * Author: Manolo Bermeo
- * Functionality: Picks random spots inside the border until it finds one
- * the snake is not on, and puts the food there
- */
-void place_food(struct Game *game) {
-    int open_spot = 0;
-
-    while (!open_spot) {
-        // Rows and columns 1 to 20 are inside the border
-        game->food.row = 1 + rand() % (PIT_HEIGHT - 2);
-        game->food.col = 1 + rand() % (PIT_WIDTH - 2);
-
-        // Try again if any snake segment is already on this spot
-        open_spot = 1;
-        for (int i = 0; i < game->length; i++) {
-            if (game->snake[i].row == game->food.row && game->snake[i].col == game->food.col) {
-                open_spot = 0;
-            }
-        }
-    }
 }

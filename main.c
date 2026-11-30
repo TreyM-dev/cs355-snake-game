@@ -30,8 +30,6 @@ int main(void) {
     struct Game game;
 
     signal(SIGINT, handle_sigint);
-    srand(time(NULL));
-
     // Seed rand() so the food lands somewhere different every game
     srand(time(NULL));
     initscr();
@@ -41,7 +39,6 @@ int main(void) {
     keypad(stdscr, TRUE);
 
     init_game(&game);
-    place_food(&game);
     timeout(game.speed);
 
     while (game.running && !stop_signal) {
