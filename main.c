@@ -51,7 +51,7 @@ int main(void) {
         }
         int key = getch();
         handle_input(&game, key);
-        move_snake(&game);qqq
+        move_snake(&game);
         check_food(&game);
         check_wall_collision(&game);
         check_obstacle_collision(&game);
