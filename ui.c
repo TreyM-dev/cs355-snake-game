@@ -1,6 +1,7 @@
 /*
  * Author: Manolo Bermeo
- * Functionality: Draws the game with curses (pit border, snake, and food)
+ * Functionality: Draws the game with curses (score, pit border, obstacles, snake, and food), 
+ * shows the start and game over screens, and cleans up when the game ends
  */
 #include <stdio.h>
 #include <curses.h>
