@@ -1,4 +1,4 @@
-# Author: Trey Moses (Partner 1)
+# Author: Trey Moses 
 # Functionality: Compiles and cleans the CS 355 curses Snake game.
 
 CC = gcc
