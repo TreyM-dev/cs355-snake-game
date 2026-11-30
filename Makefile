@@ -5,7 +5,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra
 LDFLAGS = -lncurses
 TARGET = snake_game
-SRCS = main.c snake_logic.c
+SRCS = main.c snake_logic.c ui.c
 
 all: $(TARGET)
 

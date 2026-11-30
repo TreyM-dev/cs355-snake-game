@@ -63,5 +63,7 @@ void check_win_condition(struct Game *game);
  * Functionality: Prototypes for the curses user interface in ui.c
  */
 void draw_game(struct Game *game);
-
+void show_start_screen(void);
+void show_game_over(struct Game *game);
+void end_game(struct Game *game);
 #endif

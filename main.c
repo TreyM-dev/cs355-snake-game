@@ -24,37 +24,21 @@ void handle_sigint(int signum) {
 
 /*
  * Author: Trey 
- * Functionality: Draws the visible border around the snake pit using mvaddch().
- */
-void draw_border(void) {
-    for (int col = 0; col < PIT_WIDTH; col++) {
-        mvaddch(0, col, '#');
-        mvaddch(PIT_HEIGHT - 1, col, '#');
-    }
-
-    for (int row = 0; row < PIT_HEIGHT; row++) {
-        mvaddch(row, 0, '#');
-        mvaddch(row, PIT_WIDTH - 1, '#');
-    }
-}
-
-/*
- * Author: Trey 
  * Functionality: Initializes curses, starts the game state, and runs the main loop.
  */
 int main(void) {
     struct Game game;
-    char status_line[80];
 
     signal(SIGINT, handle_sigint);
+    // Seed rand() so the food lands somewhere different every game
     srand(time(NULL));
-
     initscr();
     cbreak();
     noecho();
     curs_set(0);
     keypad(stdscr, TRUE);
-
+    // Title and controls screen (ui.c)
+    show_start_screen();
     init_game(&game);
     timeout(game.speed);
 
@@ -67,44 +51,18 @@ int main(void) {
         check_obstacle_collision(&game);
         check_self_collision(&game);
         check_win_condition(&game);
-
-        clear();
-
-        /* Draw the visible pit border */
-        draw_border();
-
-        /* Draw interior obstacles */
-        for (int i = 0; i < NUM_OBSTACLES; i++) {
-            mvaddch(game.obstacles[i].row, game.obstacles[i].col, 'X');
-        }
-
-        /* Draw the snake */
-        for (int i = 0; i < game.length; i++) {
-            if (i == 0) {
-                mvaddch(game.snake[i].row, game.snake[i].col, 'O');
-            } else {
-                mvaddch(game.snake[i].row, game.snake[i].col, 'o');
-            }
-        }
-
-        /* Draw the food */
-        mvaddch(game.food.row, game.food.col, '$');
-
-        /* Show score and controls below the pit */
-        sprintf(status_line, "Score: %d | Length: %d/%d | Arrows/WASD to move | 'q' to quit",
-                game.score, game.length, WIN_LENGTH);
-        mvaddstr(PIT_HEIGHT + 1, 0, status_line);
-
-        refresh();
+        
+        // Redraw the border, obstacles, snake, food, and score (ui.c)
+        draw_game(&game);
     }
 
-    endwin();
-
-    if (game.won) {
-        printf("You Won! Final Score: %d | Final Length: %d\n", game.score, game.length);
-    } else {
-        printf("Game Over! Final Score: %d | Final Length: %d\n", game.score, game.length);
+    // Win or lose screen (ui.c), skipped if Ctrl-C was pressed
+    if (!stop_signal) {
+        show_game_over(&game);
     }
+
+    // Turn off curses and print the final result
+    end_game(&game);
 
     return 0;
 }
