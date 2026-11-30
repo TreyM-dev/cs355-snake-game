@@ -111,3 +111,27 @@ void draw_game(struct Game *game) {
     draw_snake(game);
     refresh();
 }
+
+/*
+ * Author: Manolo Bermeo
+ * Functionality: Shows the title, rules, and controls inside the border and
+ * waits for the player to press a key before the game starts
+ */
+void show_start_screen(void) {
+    int col = screen_col(3);
+
+    clear();
+    draw_border();
+    mvaddstr(screen_row(3), col, "S  N  A  K  E");
+    mvaddstr(screen_row(6), col, "Eat the * to grow one longer.");
+    mvprintw(screen_row(7), col, "Reach a length of %d to win.", WIN_LENGTH);
+    mvaddstr(screen_row(8), col, "Don't hit a wall, an X, or yourself!");
+    mvaddstr(screen_row(11), col, "Move:  arrow keys or W A S D");
+    mvaddstr(screen_row(12), col, "Quit:  q");
+    mvaddstr(screen_row(16), col, "Press any key to start...");
+    refresh();
+
+    // Wait as long as it takes for a key, then the game loop sets its own speed
+    timeout(-1);
+    getch();
+}
