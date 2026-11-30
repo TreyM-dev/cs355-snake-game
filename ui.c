@@ -11,7 +11,7 @@
 #define BOARD_TOP   2
 #define BOARD_LEFT  2
 
-// Each pit cell is 2 screen columns wide so the pit looks square 
+// Each pit cell is 1 screen column wide so the 42-wide pit fits the terminal
 #define CELL_WIDTH  1
 
 /*
