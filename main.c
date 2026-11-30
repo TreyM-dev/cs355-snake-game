@@ -43,9 +43,15 @@ int main(void) {
     timeout(game.speed);
 
     while (game.running && !stop_signal) {
+        // Rows are about twice as tall as columns are wide, so wait longer when moving up or down to keep the speed looking the same
+        if (game.direction == UP || game.direction == DOWN) {
+            timeout(game.speed * 2);
+        } else {
+            timeout(game.speed);
+        }
         int key = getch();
         handle_input(&game, key);
-        move_snake(&game);
+        move_snake(&game);qqq
         check_food(&game);
         check_wall_collision(&game);
         check_obstacle_collision(&game);
