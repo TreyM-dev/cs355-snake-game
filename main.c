@@ -73,13 +73,9 @@ int main(void) {
     if (!stop_signal) {
         show_game_over(&game);
     }
-    endwin();
-
-    if (game.won) {
-        printf("You Won! Final Score: %d | Final Length: %d\n", game.score, game.length);
-    } else {
-        printf("Game Over! Final Score: %d | Final Length: %d\n", game.score, game.length);
-    }
-
+    
+    // Turn off curses and print the final result
+    end_game(&game);
+    
     return 0;
 }

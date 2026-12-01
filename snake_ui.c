@@ -193,3 +193,19 @@ void show_game_over(struct Game *game) {
         key = getch();
     }
 }
+
+/*
+ * Author: Manolo
+ * Functionality: Turns curses off so the terminal goes back to normal, then
+ * prints the final result in the regular terminal
+ */
+void end_game(struct Game *game) {
+    endwin();
+
+    if (game->won) {
+        printf("You Won! Final Score: %d | Final Length: %d\n", game->score, game->length);
+    } else {
+        printf("Game Over! Final Score: %d | Final Length: %d\n", game->score, game->length);
+    }
+    printf("Thanks for playing Snake!\n");
+}
