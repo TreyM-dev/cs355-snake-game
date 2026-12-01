@@ -11,8 +11,8 @@
 #define BOARD_TOP   2
 #define BOARD_LEFT  2
 
-// Each pit cell is 1 screen column wide so the 42-wide pit fits the terminal
-#define CELL_WIDTH  1
+// Each pit cell is 2 screen column wide so the pit is bigger
+#define CELL_WIDTH  2
 
 /*
  * Author: Manolo Bermeo
@@ -120,7 +120,7 @@ void draw_game(struct Game *game) {
  * waits for the player to press a key before the game starts
  */
 void show_start_screen(void) {
-    int col = screen_col(3);
+    int col = screen_col(10);
 
     clear();
     draw_border();
@@ -146,7 +146,7 @@ void show_start_screen(void) {
  */
 void show_game_over(struct Game *game) {
     int row = screen_row(PIT_HEIGHT / 2 - 3);
-    int col = screen_col(8);
+    int col = screen_col(14);
     int key = 0;
 
     draw_game(game);
