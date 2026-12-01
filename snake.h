@@ -83,5 +83,5 @@ void draw_obstacles(struct Game *game);
 void draw_snake(struct Game *game);
 void draw_food(struct Game *game);
 void draw_game(struct Game *game);
-
+void show_start_screen(struct Game *game);
 #endif

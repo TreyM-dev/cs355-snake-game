@@ -52,7 +52,8 @@ int main(void) {
 
     getmaxyx(stdscr, max_rows, max_cols);
     init_game(&game, max_rows, max_cols);
-
+    // Title, rules, and controls screen
+    show_start_screen(&game);
     while (game.running && !stop_signal) {
         draw_game(&game);
 

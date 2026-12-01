@@ -134,3 +134,30 @@ void draw_game(struct Game *game) {
 
     refresh();
 }
+
+/*
+ * Author: Manolo
+ * Functionality: Shows the title, rules, fruit colors, and controls inside the
+ * pit border and waits for a key before the game starts
+ */
+void show_start_screen(struct Game *game) {
+    int row = screen_row(game->pit_height / 2 - 6);
+    int col = screen_col(game->pit_width / 2) - 18;
+
+    clear();
+    draw_border(game);
+    mvaddstr(row, col, "S  N  A  K  E");
+    mvaddstr(row + 2, col, "Eat fruit to grow longer.");
+    mvprintw(row + 3, col, "Reach a length of %d to win.", game->win_length);
+    mvaddstr(row + 4, col, "Don't hit a wall, an XX, or yourself!");
+    mvaddstr(row + 6, col, "Red = Apple, Yellow = Banana (faster),");
+    mvaddstr(row + 7, col, "Blue = Blueberry (+2)");
+    mvaddstr(row + 9, col, "Move:  arrow keys or W A S D");
+    mvaddstr(row + 10, col, "Quit:  q");
+    mvaddstr(row + 12, col, "Press any key to start...");
+    refresh();
+
+    // Wait as long as it takes for a key
+    timeout(-1);
+    getch();
+}
