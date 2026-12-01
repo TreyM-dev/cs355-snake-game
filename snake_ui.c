@@ -161,3 +161,35 @@ void show_start_screen(struct Game *game) {
     timeout(-1);
     getch();
 }
+
+
+/*
+ * Author: Manolo
+ * Functionality: Leaves the final board on screen and draws a box in the middle
+ * that says if the player won or lost, with the final score. Waits for 'q' to end
+ */
+void show_game_over(struct Game *game) {
+    int row = screen_row(game->pit_height / 2 - 3);
+    int col = screen_col(game->pit_width / 2) - 12;
+    int key = 0;
+
+    draw_game(game);
+
+    mvaddstr(row,     col, "+-----------------------+");
+    mvaddstr(row + 1, col, "|                       |");
+    if (game->won) {
+        mvaddstr(row + 2, col, "|       YOU  WIN!       |");
+    } else {
+        mvaddstr(row + 2, col, "|       GAME OVER       |");
+    }
+    mvprintw(row + 3, col, "|    Final score: %-3d   |", game->score);
+    mvaddstr(row + 4, col, "|                       |");
+    mvaddstr(row + 5, col, "|    Press q to exit    |");
+    mvaddstr(row + 6, col, "+-----------------------+");
+    refresh();
+
+    timeout(-1);
+    while (key != 'q' && key != 'Q') {
+        key = getch();
+    }
+}

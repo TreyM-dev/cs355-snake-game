@@ -69,6 +69,10 @@ int main(void) {
         check_win_condition(&game);
     }
 
+    // Win or lose screen
+    if (!stop_signal) {
+        show_game_over(&game);
+    }
     endwin();
 
     if (game.won) {
