@@ -1,7 +1,7 @@
 /*
- * Author: Trey 
- * Functionality: Initializes the game state and obstacles, handles keyboard input,
- *                moves the snake, spawns food safely, and checks collisions and win conditions.
+ * Author: Trey
+ * Functionality: Initializes dynamic pit dimensions, snake state, obstacles,
+ *                fruit effects, input handling, movement, and collision/win checks.
  */
 
 #include <stdlib.h>
@@ -10,12 +10,25 @@
 
 /*
  * Author: Trey 
- * Functionality: Places the 3-character snake in the center facing right, sets up
- *                static pit obstacles, and initializes food, speed, and game state.
+ * Functionality: Sizes the pit based on terminal dimensions, places the snake
+ *                in the center facing right, and positions scaled obstacles.
  */
-void init_game(struct Game *game) {
-    int mid_row = PIT_HEIGHT / 2;
-    int mid_col = PIT_WIDTH / 2;
+void init_game(struct Game *game, int max_rows, int max_cols) {
+    /* Fit pit inside current terminal window (leaving space for headers/legend) */
+    game->pit_height = max_rows - 5;
+    game->pit_width = (max_cols - 4) / CELL_WIDTH;
+
+    if (game->pit_height < 12) game->pit_height = 12;
+    if (game->pit_height > MAX_PIT_HEIGHT) game->pit_height = MAX_PIT_HEIGHT;
+
+    if (game->pit_width < 12) game->pit_width = 12;
+    if (game->pit_width > MAX_PIT_WIDTH) game->pit_width = MAX_PIT_WIDTH;
+
+    /* Win length = half the perimeter of the border */
+    game->win_length = game->pit_width + game->pit_height;
+
+    int mid_row = game->pit_height / 2;
+    int mid_col = game->pit_width / 2;
 
     game->length = START_LENGTH;
     game->direction = RIGHT;
@@ -27,14 +40,18 @@ void init_game(struct Game *game) {
         game->snake[i].col = mid_col - i;
     }
 
-    /* Place two 3-block horizontal obstacles away from the starting center */
-    game->obstacles[0].row = 6;  game->obstacles[0].col = 11;
-    game->obstacles[1].row = 6;  game->obstacles[1].col = 12;
-    game->obstacles[2].row = 6;  game->obstacles[2].col = 13;
+    /* Place two 3-block horizontal obstacles scaled to the pit size */
+    int obs1_row = game->pit_height / 4;
+    int obs1_col = game->pit_width / 4;
+    game->obstacles[0].row = obs1_row; game->obstacles[0].col = obs1_col;
+    game->obstacles[1].row = obs1_row; game->obstacles[1].col = obs1_col + 1;
+    game->obstacles[2].row = obs1_row; game->obstacles[2].col = obs1_col + 2;
 
-    game->obstacles[3].row = 16; game->obstacles[3].col = 28;
-    game->obstacles[4].row = 16; game->obstacles[4].col = 29;
-    game->obstacles[5].row = 16; game->obstacles[5].col = 30;
+    int obs2_row = (game->pit_height * 3) / 4;
+    int obs2_col = (game->pit_width * 3) / 4 - 2;
+    game->obstacles[3].row = obs2_row; game->obstacles[3].col = obs2_col;
+    game->obstacles[4].row = obs2_row; game->obstacles[4].col = obs2_col + 1;
+    game->obstacles[5].row = obs2_row; game->obstacles[5].col = obs2_col + 2;
 
     game->running = 1;
     game->won = 0;
@@ -46,8 +63,8 @@ void init_game(struct Game *game) {
 
 /*
  * Author: Trey 
- * Functionality: Reads arrow keys or WASD to change the snake's direction
- *                (max one turn per tick, no 180-degree reversals) and handles 'q' to quit.
+ * Functionality: Reads arrow keys or WASD to change direction (max one turn
+ *                per tick, no 180-degree reversals) and handles 'q' to quit.
  */
 void handle_input(struct Game *game, int key) {
     if (key == 'q' || key == 'Q') {
@@ -76,16 +93,14 @@ void handle_input(struct Game *game, int key) {
 
 /*
  * Author: Trey 
- * Functionality: Shifts each body segment to the position of the segment in
- *                front of it, moves the head one space, and unlocks turning for the next tick.
+ * Functionality: Shifts body segments forward, moves the head one space,
+ *                and unlocks turning for the next tick.
  */
 void move_snake(struct Game *game) {
-    /* Shift body segments from tail toward the head */
     for (int i = game->length - 1; i > 0; i--) {
         game->snake[i] = game->snake[i - 1];
     }
 
-    /* Move the head one space based on the current direction */
     if (game->direction == UP) {
         game->snake[0].row--;
     } else if (game->direction == DOWN) {
@@ -100,7 +115,7 @@ void move_snake(struct Game *game) {
 }
 
 /*
- * Author: Trey 
+ * Author: Trey
  * Functionality: Returns 1 if the given (row, col) overlaps any segment of the snake.
  */
 int is_on_snake(struct Game *game, int row, int col) {
@@ -113,7 +128,7 @@ int is_on_snake(struct Game *game, int row, int col) {
 }
 
 /*
- * Author: Trey 
+ * Author: Trey Moses 
  * Functionality: Returns 1 if the given (row, col) overlaps any obstacle in the pit.
  */
 int is_on_obstacle(struct Game *game, int row, int col) {
@@ -126,39 +141,66 @@ int is_on_obstacle(struct Game *game, int row, int col) {
 }
 
 /*
- * Author: Trey 
- * Functionality: Places food at a random open spot inside the playable pit,
- *                avoiding both the snake's body and any obstacles.
+ * Author: Trey Moses 
+ * Functionality: Spawns a random fruit (Apple, Banana, or Blueberry) at an open
+ *                spot inside the playable pit, avoiding the snake and obstacles.
  */
 void spawn_food(struct Game *game) {
     int new_row;
     int new_col;
+    int roll;
 
     do {
-        new_row = (rand() % (PIT_HEIGHT - 2)) + 1;
-        new_col = (rand() % (PIT_WIDTH - 2)) + 1;
+        new_row = (rand() % (game->pit_height - 2)) + 1;
+        new_col = (rand() % (game->pit_width - 2)) + 1;
     } while (is_on_snake(game, new_row, new_col) || is_on_obstacle(game, new_row, new_col));
 
     game->food.row = new_row;
     game->food.col = new_col;
+
+    /* 50% Apple, 30% Banana (speed boost), 20% Blueberry (+2 growth) */
+    roll = rand() % 10;
+    if (roll < 5) {
+        game->food_type = FOOD_APPLE;
+    } else if (roll < 8) {
+        game->food_type = FOOD_BANANA;
+    } else {
+        game->food_type = FOOD_BLUEBERRY;
+    }
 }
 
 /*
  * Author: Trey 
- * Functionality: Checks if the snake's head reached the food; if so, grows the
- *                snake by 1, increases the score, and spawns new food.
+ * Functionality: Applies fruit effects when eaten:
+ *                Apple (+1 length, +1 score),
+ *                Banana (+1 length, +2 score, faster speed),
+ *                Blueberry (+2 length, +2 score).
  */
 void check_food(struct Game *game) {
     if (game->snake[0].row == game->food.row &&
         game->snake[0].col == game->food.col) {
 
-        /* Grow the snake by 1 segment */
-        if (game->length < MAX_LENGTH) {
-            game->snake[game->length] = game->snake[game->length - 1];
-            game->length++;
+        int growth = 1;
+
+        if (game->food_type == FOOD_BLUEBERRY) {
+            growth = 2;
+            game->score += 2;
+        } else if (game->food_type == FOOD_BANANA) {
+            game->score += 2;
+            if (game->speed > MIN_SPEED) {
+                game->speed -= 15;
+            }
+        } else {
+            game->score += 1;
         }
 
-        game->score++;
+        for (int i = 0; i < growth; i++) {
+            if (game->length < MAX_LENGTH) {
+                game->snake[game->length] = game->snake[game->length - 1];
+                game->length++;
+            }
+        }
+
         spawn_food(game);
     }
 }
@@ -171,8 +213,8 @@ void check_wall_collision(struct Game *game) {
     int head_row = game->snake[0].row;
     int head_col = game->snake[0].col;
 
-    if (head_row <= 0 || head_row >= PIT_HEIGHT - 1 ||
-        head_col <= 0 || head_col >= PIT_WIDTH - 1) {
+    if (head_row <= 0 || head_row >= game->pit_height - 1 ||
+        head_col <= 0 || head_col >= game->pit_width - 1) {
         game->running = 0;
     }
 }
@@ -206,11 +248,10 @@ void check_self_collision(struct Game *game) {
 
 /*
  * Author: Trey 
- * Functionality: Marks the game as won and stops the loop once the snake
- *                reaches half the perimeter of the border (WIN_LENGTH).
+ * Functionality: Marks the game as won once the snake reaches half the border perimeter.
  */
 void check_win_condition(struct Game *game) {
-    if (game->length >= WIN_LENGTH) {
+    if (game->length >= game->win_length) {
         game->won = 1;
         game->running = 0;
     }

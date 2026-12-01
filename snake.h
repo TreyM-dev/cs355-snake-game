@@ -1,23 +1,23 @@
-
 /*
- * Author: Trey 
- * Functionality: Shared constants, structs, and function prototypes for the Snake game.
+ * Author: Trey  & Manolo 
+ * Functionality: Shared constants, color pairs, structs, and function prototypes.
  */
 
 #ifndef SNAKE_H
 #define SNAKE_H
 
-/* 40x20 playable pit + 1-character border on each side = 42x22 */
-#define PIT_WIDTH  42
-#define PIT_HEIGHT 22
+/* Each pit cell is 2 screen columns wide so color boxes look square */
+#define CELL_WIDTH     2
 
-/* Win length = half the perimeter of the border (64) */
-#define WIN_LENGTH (PIT_WIDTH + PIT_HEIGHT)
+/* Safe upper limits for dynamic terminal pit sizing */
+#define MAX_PIT_WIDTH  40
+#define MAX_PIT_HEIGHT 30
+#define MAX_LENGTH     (MAX_PIT_WIDTH * MAX_PIT_HEIGHT)
 
-#define START_LENGTH  3
-#define MAX_LENGTH    (PIT_WIDTH * PIT_HEIGHT)
-#define START_SPEED   150
-#define NUM_OBSTACLES 6
+#define START_LENGTH   3
+#define START_SPEED    150
+#define MIN_SPEED      75
+#define NUM_OBSTACLES  6
 
 /* Directions */
 #define UP    0
@@ -25,7 +25,20 @@
 #define LEFT  2
 #define RIGHT 3
 
-/* One (row, col) position on the screen */
+/* Fruit types */
+#define FOOD_APPLE     0
+#define FOOD_BANANA    1
+#define FOOD_BLUEBERRY 2
+
+/* ncurses color pair IDs */
+#define PAIR_HEAD      1
+#define PAIR_BODY      2
+#define PAIR_APPLE     3
+#define PAIR_BANANA    4
+#define PAIR_BLUEBERRY 5
+#define PAIR_OBSTACLE  6
+
+/* One (row, col) position in the pit */
 struct Point {
     int row;
     int col;
@@ -36,6 +49,10 @@ struct Game {
     struct Point snake[MAX_LENGTH];
     struct Point obstacles[NUM_OBSTACLES];
     struct Point food;
+    int food_type;
+    int pit_width;
+    int pit_height;
+    int win_length;
     int length;
     int direction;
     int turned;
@@ -45,8 +62,8 @@ struct Game {
     int score;
 };
 
-/* functions (snake_logic.c) */
-void init_game(struct Game *game);
+/* Game logic functions (snake_logic.c) */
+void init_game(struct Game *game, int max_rows, int max_cols);
 void handle_input(struct Game *game, int key);
 void move_snake(struct Game *game);
 int is_on_snake(struct Game *game, int row, int col);
@@ -58,10 +75,13 @@ void check_obstacle_collision(struct Game *game);
 void check_self_collision(struct Game *game);
 void check_win_condition(struct Game *game);
 
-/*
- * Author: Manolo Bermeo
- * Functionality: Prototypes for the curses user interface in ui.c
- */
+/* UI functions (snake_ui.c) */
+int screen_row(int row);
+int screen_col(int col);
+void draw_border(struct Game *game);
+void draw_obstacles(struct Game *game);
+void draw_snake(struct Game *game);
+void draw_food(struct Game *game);
 void draw_game(struct Game *game);
 
 #endif

@@ -1,7 +1,7 @@
 /*
- * Author: Trey 
- * Functionality: Main program that sets up curses, handles Ctrl-C, draws the
- *                pit border, obstacles, and game objects, and runs the main game loop.
+ * Author: Trey
+ * Functionality: Sets up curses, color pairs, terminal dimensions, SIGINT
+ *                handling, and runs the main game loop using snake_ui.c.
  */
 
 #include <stdio.h>
@@ -24,27 +24,12 @@ void handle_sigint(int signum) {
 
 /*
  * Author: Trey 
- * Functionality: Draws the visible border around the snake pit using mvaddch().
- */
-void draw_border(void) {
-    for (int col = 0; col < PIT_WIDTH; col++) {
-        mvaddch(0, col, '#');
-        mvaddch(PIT_HEIGHT - 1, col, '#');
-    }
-
-    for (int row = 0; row < PIT_HEIGHT; row++) {
-        mvaddch(row, 0, '#');
-        mvaddch(row, PIT_WIDTH - 1, '#');
-    }
-}
-
-/*
- * Author: Trey 
- * Functionality: Initializes curses, starts the game state, and runs the main loop.
+ * Functionality: Initializes curses and colors, reads terminal size, and runs the loop.
  */
 int main(void) {
     struct Game game;
-    char status_line[80];
+    int max_rows;
+    int max_cols;
 
     signal(SIGINT, handle_sigint);
     srand(time(NULL));
@@ -55,11 +40,25 @@ int main(void) {
     curs_set(0);
     keypad(stdscr, TRUE);
 
-    init_game(&game);
-    timeout(game.speed);
+    if (has_colors()) {
+        start_color();
+        init_pair(PAIR_HEAD,      COLOR_BLACK,  COLOR_CYAN);
+        init_pair(PAIR_BODY,      COLOR_GREEN,  COLOR_GREEN);
+        init_pair(PAIR_APPLE,     COLOR_RED,    COLOR_RED);
+        init_pair(PAIR_BANANA,    COLOR_YELLOW, COLOR_YELLOW);
+        init_pair(PAIR_BLUEBERRY, COLOR_BLUE,   COLOR_BLUE);
+        init_pair(PAIR_OBSTACLE,  COLOR_WHITE,  COLOR_MAGENTA);
+    }
+
+    getmaxyx(stdscr, max_rows, max_cols);
+    init_game(&game, max_rows, max_cols);
 
     while (game.running && !stop_signal) {
+        draw_game(&game);
+
+        timeout(game.speed);
         int key = getch();
+
         handle_input(&game, key);
         move_snake(&game);
         check_food(&game);
@@ -67,35 +66,6 @@ int main(void) {
         check_obstacle_collision(&game);
         check_self_collision(&game);
         check_win_condition(&game);
-
-        clear();
-
-        /* Draw the visible pit border */
-        draw_border();
-
-        /* Draw interior obstacles */
-        for (int i = 0; i < NUM_OBSTACLES; i++) {
-            mvaddch(game.obstacles[i].row, game.obstacles[i].col, 'X');
-        }
-
-        /* Draw the snake */
-        for (int i = 0; i < game.length; i++) {
-            if (i == 0) {
-                mvaddch(game.snake[i].row, game.snake[i].col, 'O');
-            } else {
-                mvaddch(game.snake[i].row, game.snake[i].col, 'o');
-            }
-        }
-
-        /* Draw the food */
-        mvaddch(game.food.row, game.food.col, '$');
-
-        /* Show score and controls below the pit */
-        sprintf(status_line, "Score: %d | Length: %d/%d | Arrows/WASD to move | 'q' to quit",
-                game.score, game.length, WIN_LENGTH);
-        mvaddstr(PIT_HEIGHT + 1, 0, status_line);
-
-        refresh();
     }
 
     endwin();
