@@ -32,8 +32,8 @@ int main(void) {
     int max_cols;
 
     signal(SIGINT, handle_sigint);
+    // Seed rand() so the food lands somewhere different every game
     srand(time(NULL));
-
     initscr();
     cbreak();
     noecho();
@@ -68,13 +68,13 @@ int main(void) {
         check_win_condition(&game);
     }
 
-    endwin();
-
-    if (game.won) {
-        printf("You Won! Final Score: %d | Final Length: %d\n", game.score, game.length);
-    } else {
-        printf("Game Over! Final Score: %d | Final Length: %d\n", game.score, game.length);
+    // Win or lose screen (ui.c), skipped if Ctrl-C was pressed
+    if (!stop_signal) {
+        show_game_over(&game);
     }
+
+    // Turn off curses and print the final result
+    end_game(&game);
 
     return 0;
 }
