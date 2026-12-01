@@ -18,10 +18,10 @@ void init_game(struct Game *game, int max_rows, int max_cols) {
     game->pit_height = max_rows - 5;
     game->pit_width = (max_cols - 4) / CELL_WIDTH;
 
-    if (game->pit_height < 12) game->pit_height = 12;
+    if (game->pit_height < 22) game->pit_height = 22;
     if (game->pit_height > MAX_PIT_HEIGHT) game->pit_height = MAX_PIT_HEIGHT;
 
-    if (game->pit_width < 12) game->pit_width = 12;
+    if (game->pit_width < 22) game->pit_width = 22;
     if (game->pit_width > MAX_PIT_WIDTH) game->pit_width = MAX_PIT_WIDTH;
 
     /* Win length = half the perimeter of the border */
