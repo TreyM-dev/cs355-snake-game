@@ -1,14 +1,15 @@
 /*
  * Author: Manolo & Trey
  * Functionality: Draws the game with curses (dynamic pit border, color-box
- *                snake, fruit types, obstacles, and status bar).
+ * snake, fruit types, obstacles, status bar, and BOOST! label), shows the start 
+ * and game over screens, and cleans up at the end.
  */
 
 #include <stdio.h>
 #include <curses.h>
 #include "snake.h"
 
-/* Screen row and column where the top-left corner of the border is drawn */
+// Screen row and column where the top-left corner of the border is drawn
 #define BOARD_TOP   2
 #define BOARD_LEFT  2
 
@@ -39,19 +40,19 @@ void draw_border(struct Game *game) {
     int left = screen_col(0) + 1;
     int right = screen_col(game->pit_width - 1);
 
-    /* Top and bottom walls */
+    // Top and bottom walls
     for (int col = left; col <= right; col++) {
         mvaddch(top, col, '-');
         mvaddch(bottom, col, '-');
     }
 
-    /* Left and right walls */
+    // Left and right walls
     for (int row = top; row <= bottom; row++) {
         mvaddch(row, left, '|');
         mvaddch(row, right, '|');
     }
 
-    /* Corners */
+    // Corners
     mvaddch(top, left, '+');
     mvaddch(top, right, '+');
     mvaddch(bottom, left, '+');

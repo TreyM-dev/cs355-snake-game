@@ -1,7 +1,7 @@
 /*
  * Author: Trey
  * Functionality: Initializes dynamic pit dimensions, snake state, obstacles,
- *                fruit effects, input handling, movement, and collision/win checks.
+ * fruit effects, input handling, movement, and collision/win checks.
  */
 
 #include <stdlib.h>
@@ -11,7 +11,7 @@
 /*
  * Author: Trey 
  * Functionality: Sizes the pit based on terminal dimensions, places the snake
- *                in the center facing right, and positions scaled obstacles.
+ * in the center facing right, and positions scaled obstacles.
  */
 void init_game(struct Game *game, int max_rows, int max_cols) {
     /* Fit pit inside current terminal window (leaving space for headers/legend) */
@@ -24,7 +24,7 @@ void init_game(struct Game *game, int max_rows, int max_cols) {
     if (game->pit_width < 22) game->pit_width = 22;
     if (game->pit_width > MAX_PIT_WIDTH) game->pit_width = MAX_PIT_WIDTH;
 
-    /* Win length = half the perimeter of the border */
+    // Win length = half the perimeter of the border
     game->win_length = game->pit_width + game->pit_height;
 
     int mid_row = game->pit_height / 2;
@@ -34,13 +34,13 @@ void init_game(struct Game *game, int max_rows, int max_cols) {
     game->direction = RIGHT;
     game->turned = 0;
 
-    /* Put head at index 0 and body segments to the left */
+    // Put head at index 0 and body segments to the left
     for (int i = 0; i < START_LENGTH; i++) {
         game->snake[i].row = mid_row;
         game->snake[i].col = mid_col - i;
     }
 
-    /* Place two 3-block horizontal obstacles scaled to the pit size */
+    // Place two 3-block horizontal obstacles scaled to the pit size 
     int obs1_row = game->pit_height / 4;
     int obs1_col = game->pit_width / 4;
     game->obstacles[0].row = obs1_row; game->obstacles[0].col = obs1_col;
@@ -65,7 +65,7 @@ void init_game(struct Game *game, int max_rows, int max_cols) {
 /*
  * Author: Trey 
  * Functionality: Reads arrow keys or WASD to change direction (max one turn
- *                per tick, no 180-degree reversals) and handles 'q' to quit.
+ * per tick, no 180-degree reversals) and handles 'q' to quit.
  */
 void handle_input(struct Game *game, int key) {
     if (key == 'q' || key == 'Q') {
@@ -95,7 +95,7 @@ void handle_input(struct Game *game, int key) {
 /*
  * Author: Trey 
  * Functionality: Shifts body segments forward, moves the head one space,
- *                and unlocks turning for the next tick.
+ * and unlocks turning for the next tick.
  */
 void move_snake(struct Game *game) {
     for (int i = game->length - 1; i > 0; i--) {
@@ -144,7 +144,7 @@ int is_on_obstacle(struct Game *game, int row, int col) {
 /*
  * Author: Trey Moses 
  * Functionality: Spawns a random fruit (Apple, Banana, or Blueberry) at an open
- *                spot inside the playable pit, avoiding the snake and obstacles.
+ * spot inside the playable pit, avoiding the snake and obstacles.
  */
 void spawn_food(struct Game *game) {
     int new_row;
@@ -159,7 +159,7 @@ void spawn_food(struct Game *game) {
     game->food.row = new_row;
     game->food.col = new_col;
 
-    /* 50% Apple, 30% Banana (speed boost), 20% Blueberry (+2 growth) */
+    // 50% Apple, 30% Banana (speed boost), 20% Blueberry (+2 growth)
     roll = rand() % 10;
     if (roll < 5) {
         game->food_type = FOOD_APPLE;
@@ -173,9 +173,9 @@ void spawn_food(struct Game *game) {
 /*
  * Author: Trey 
  * Functionality: Applies fruit effects when eaten:
- *                Apple (+1 length, +1 score),
- *                Banana (+1 length, +2 score, faster speed),
- *                Blueberry (+2 length, +2 score).
+ *                      Apple (+1 length, +1 score),
+ *                      Banana (+1 length, +2 score, speed boost),
+ *                      Blueberry (+2 length, +2 score).
  */
 void check_food(struct Game *game) {
     if (game->snake[0].row == game->food.row &&
