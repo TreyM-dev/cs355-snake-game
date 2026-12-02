@@ -73,7 +73,7 @@ void draw_obstacles(struct Game *game) {
 }
 
 /*
- * Author: Manolo & Trey 
+ * Author: Manolo
  * Functionality: Draws the snake using solid color boxes (cyan head, green body).
  */
 void draw_snake(struct Game *game) {
@@ -92,7 +92,7 @@ void draw_snake(struct Game *game) {
 }
 
 /*
- * Author: Manolo  & Trey 
+ * Author: Manolo
  * Functionality: Draws the current fruit as a color-coded box
  *                (Red = Apple, Yellow = Banana, Blue = Blueberry).
  */
@@ -112,7 +112,7 @@ void draw_food(struct Game *game) {
 }
 
 /*
- * Author: Manolo  & Trey 
+ * Author: Manolo 
  * Functionality: Redraws the full game screen, score, and fruit legend for one tick.
  */
 void draw_game(struct Game *game) {
