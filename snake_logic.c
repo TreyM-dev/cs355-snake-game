@@ -56,6 +56,7 @@ void init_game(struct Game *game, int max_rows, int max_cols) {
     game->running = 1;
     game->won = 0;
     game->speed = START_SPEED;
+    game->boost_ticks = 0;
     game->score = 0;
 
     spawn_food(game);
@@ -187,9 +188,7 @@ void check_food(struct Game *game) {
             game->score += 2;
         } else if (game->food_type == FOOD_BANANA) {
             game->score += 2;
-            if (game->speed > MIN_SPEED) {
-                game->speed -= 15;
-            }
+            game->boost_ticks = BOOST_TICKS;
         } else {
             game->score += 1;
         }

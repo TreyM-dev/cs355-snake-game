@@ -57,7 +57,13 @@ int main(void) {
     while (game.running && !stop_signal) {
         draw_game(&game);
 
-        timeout(game.speed);
+        // Move faster while a banana boost is active, then go back to normal
+        if (game.boost_ticks > 0) {
+            timeout(BOOST_SPEED);
+            game.boost_ticks--;
+        } else {
+            timeout(game.speed);
+        }
         int key = getch();
 
         handle_input(&game, key);

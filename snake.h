@@ -17,6 +17,9 @@
 #define START_LENGTH   3
 #define START_SPEED    150
 #define MIN_SPEED      75
+// Banana boost: move at BOOST_SPEED for BOOST_TICKS moves
+#define BOOST_SPEED    75
+#define BOOST_TICKS    40
 #define NUM_OBSTACLES  6
 
 /* Directions */
@@ -59,6 +62,7 @@ struct Game {
     int running;
     int won;
     int speed;
+    int boost_ticks;
     int score;
 };
 
