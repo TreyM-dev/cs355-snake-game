@@ -125,8 +125,8 @@ void draw_game(struct Game *game) {
     draw_food(game);
     draw_snake(game);
 
-    sprintf(status_line, "Score: %d | Length: %d/%d | Speed: %dms",
-            game->score, game->length, game->win_length, game->speed);
+    sprintf(status_line, "Score: %d | Length: %d/%d",
+            game->score, game->length, game->win_length);
     mvaddstr(screen_row(game->pit_height), BOARD_LEFT, status_line);
 
     // Show BOOST! next to the status line while a banana boost is active
@@ -134,7 +134,7 @@ void draw_game(struct Game *game) {
         addstr("  BOOST!");
     }
     mvaddstr(screen_row(game->pit_height) + 1, BOARD_LEFT,
-             "Fruits: [Red] Apple (+1) | [Yellow] Banana (Speed+) | [Blue] Blueberry (+2)");
+             "Fruits: [Red] Apple (+1) | [Yellow] Banana (Speed boost) | [Blue] Blueberry (+2)");
 
     refresh();
 }
@@ -153,12 +153,14 @@ void show_start_screen(struct Game *game) {
     mvaddstr(row, col, "S  N  A  K  E");
     mvaddstr(row + 2, col, "Eat fruit to grow longer.");
     mvprintw(row + 3, col, "Reach a length of %d to win.", game->win_length);
-    mvaddstr(row + 4, col, "Don't hit a wall, an XX, or yourself!");
-    mvaddstr(row + 6, col, "Red = Apple, Yellow = Banana (faster),");
-    mvaddstr(row + 7, col, "Blue = Blueberry (+2)");
-    mvaddstr(row + 9, col, "Move:  arrow keys or W A S D");
-    mvaddstr(row + 10, col, "Quit:  q");
-    mvaddstr(row + 12, col, "Press any key to start...");
+    mvaddstr(row + 4, col, "Don't hit a wall, an obstacle (XX),");
+    mvaddstr(row + 5, col, "or yourself!");
+    mvaddstr(row + 7, col, "Red = Apple (+1)");
+    mvaddstr(row + 8, col, "Yellow = Banana (speed boost)");
+    mvaddstr(row + 9, col, "Blue = Blueberry (+2)");
+    mvaddstr(row + 11, col, "Move:  arrow keys or W A S D");
+    mvaddstr(row + 12, col, "Quit:  q");
+    mvaddstr(row + 14, col, "Press any key to start...");
     refresh();
 
     // Wait as long as it takes for a key
@@ -179,7 +181,7 @@ void show_game_over(struct Game *game) {
 
     // The game is over, so stop showing BOOST!
     game->boost_ticks = 0;
-    
+
     draw_game(game);
 
     mvaddstr(row,     col, "+-----------------------+");
