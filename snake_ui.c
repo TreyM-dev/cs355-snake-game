@@ -129,6 +129,10 @@ void draw_game(struct Game *game) {
             game->score, game->length, game->win_length, game->speed);
     mvaddstr(screen_row(game->pit_height), BOARD_LEFT, status_line);
 
+    // Show BOOST! next to the status line while a banana boost is active
+    if (game->boost_ticks > 0) {
+        addstr("  BOOST!");
+    }
     mvaddstr(screen_row(game->pit_height) + 1, BOARD_LEFT,
              "Fruits: [Red] Apple (+1) | [Yellow] Banana (Speed+) | [Blue] Blueberry (+2)");
 
@@ -173,6 +177,9 @@ void show_game_over(struct Game *game) {
     int col = screen_col(game->pit_width / 2) - 12;
     int key = 0;
 
+    // The game is over, so stop showing BOOST!
+    game->boost_ticks = 0;
+    
     draw_game(game);
 
     mvaddstr(row,     col, "+-----------------------+");

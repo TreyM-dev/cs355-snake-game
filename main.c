@@ -42,6 +42,7 @@ int main(void) {
 
     if (has_colors()) {
         start_color();
+        use_default_colors();
         init_pair(PAIR_HEAD,      COLOR_BLACK,  COLOR_CYAN);
         init_pair(PAIR_BODY,      COLOR_GREEN,  COLOR_GREEN);
         init_pair(PAIR_APPLE,     COLOR_RED,    COLOR_RED);
